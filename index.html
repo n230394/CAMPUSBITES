@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Bites | JavaScript Learning Website</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- NAVIGATION BAR -->
+<nav class="navbar">
+    <a href="#home" class="logo">🍴 Campus<span>Bites</span></a>
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#variables">Variables & Scope</a></li>
+        <li><a href="#functions">Functions</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#triggers">Event Triggers</a></li>
+        <li><a href="#popups">Popup Boxes</a></li>
+        <li><a href="#menu">Food Menu</a></li>
+    </ul>
+    <a href="#menu" class="nav-order">Order Food ↗</a>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">WELCOME TO CAMPUS BITES</span>
+        <h1>Good Food.<br><span>Good Mood.</span><br>Great Campus Life.</h1>
+        <p>Learn JavaScript concepts through an interactive campus canteen ordering experience.</p>
+        <a href="#menu" class="primary-btn">Explore Food Menu →</a>
+        <div class="hero-stats">
+            <div><strong>06+</strong><small>Food Choices</small></div>
+            <div><strong>100%</strong><small>Fresh Taste</small></div>
+            <div><strong>Easy</strong><small>Ordering</small></div>
+        </div>
+    </div>
+    <div class="hero-art">
+        <div class="hero-circle">🍔</div>
+        <div class="floating-food food-one">🍕</div>
+        <div class="floating-food food-two">🍟</div>
+        <div class="floating-food food-three">🥤</div>
+        <div class="hero-note">Freshly made<br>for students!</div>
+    </div>
+</section>
+
+<!-- VARIABLES AND SCOPE -->
+<section class="section variables-section" id="variables">
+    <div class="section-heading">
+        <span class="eyebrow">JAVASCRIPT CONCEPT 01</span>
+        <h2>Variables <span>& Scope</span></h2>
+        <p>Variables store information. Scope decides where that information can be accessed.</p>
+    </div>
+
+    <div class="learning-layout">
+        <div class="learning-options">
+            <h3>Explore Variables</h3>
+            <p>Select a variable type to see an example.</p>
+            <button class="choice-btn active" data-variable="var">var</button>
+            <button class="choice-btn" data-variable="let">let</button>
+            <button class="choice-btn" data-variable="const">const</button>
+
+            <h3 class="sub-heading">Explore Scope</h3>
+            <button class="choice-btn scope-btn" data-scope="global">Global Scope</button>
+            <button class="choice-btn scope-btn" data-scope="function">Function Scope</button>
+            <button class="choice-btn scope-btn" data-scope="block">Block Scope</button>
+            <button class="choice-btn scope-btn" data-scope="lexical">Lexical Scope</button>
+        </div>
+
+        <div class="code-panel">
+            <div class="code-top"><span>● ● ●</span><span>JavaScript Playground</span></div>
+            <h3 id="variable-title">var — Function Scoped</h3>
+            <pre id="variable-code">var food = "Veg Biryani";
+console.log(food);</pre>
+            <button class="run-btn" id="run-variable">Run Example ▶</button>
+            <div class="console-output">
+                <small>CONSOLE OUTPUT</small>
+                <p id="variable-output">Veg Biryani</p>
+            </div>
+            <p class="panel-explanation" id="variable-explanation">var declares a function-scoped variable.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FUNCTIONS -->
+<section class="section functions-section" id="functions">
+    <div class="section-heading">
+        <span class="eyebrow">JAVASCRIPT CONCEPT 02</span>
+        <h2>JavaScript <span>Functions</span></h2>
+        <p>Functions are reusable blocks of code that perform specific tasks.</p>
+    </div>
+
+    <div class="function-layout">
+        <div class="function-list">
+            <button class="function-choice active" data-function="declaration">01 · Function Declaration</button>
+            <button class="function-choice" data-function="expression">02 · Function Expression</button>
+            <button class="function-choice" data-function="arrow">03 · Arrow Function</button>
+            <button class="function-choice" data-function="anonymous">04 · Anonymous Function</button>
+            <button class="function-choice" data-function="iife">05 · IIFE</button>
+        </div>
+
+        <div class="code-panel">
+            <div class="code-top"><span>● ● ●</span><span>Function Playground</span></div>
+            <h3 id="function-title">Function Declaration</h3>
+            <pre id="function-code">function calculateBill(price) {
+    return price + 20;
+}</pre>
+            <button class="run-btn" id="run-function">Run Example ▶</button>
+            <div class="console-output">
+                <small>CONSOLE OUTPUT</small>
+                <p id="function-output">₹149</p>
+            </div>
+            <p class="panel-explanation" id="function-explanation">A named function that can be called whenever needed.</p>
+        </div>
+    </div>
+</section>
+
+<!-- EVENTS -->
+<section class="section events-section" id="events">
+    <div class="section-heading">
+        <span class="eyebrow">JAVASCRIPT CONCEPT 03</span>
+        <h2>JavaScript <span>Events</span></h2>
+        <p>Events allow users to interact with food items and website elements.</p>
+    </div>
+
+    <div class="event-layout">
+        <div class="event-foods">
+            <div class="event-card">
+                <div class="food-emoji">🍛</div>
+                <div class="food-info"><h3>Veg Biryani</h3><p>Click to add your meal.</p><strong>₹129</strong></div>
+                <button class="add-btn" data-name="Veg Biryani" data-price="129">Add +</button>
+            </div>
+            <div class="event-card">
+                <div class="food-emoji">🍔</div>
+                <div class="food-info"><h3>Veg Burger</h3><p>Try the click event.</p><strong>₹99</strong></div>
+                <button class="add-btn" data-name="Veg Burger" data-price="99">Add +</button>
+            </div>
+            <div class="event-card">
+                <div class="food-emoji">🍕</div>
+                <div class="food-info"><h3>Cheese Pizza</h3><p>Double-click this card.</p><strong>₹149</strong></div>
+                <button class="add-btn" data-name="Cheese Pizza" data-price="149">Add +</button>
+            </div>
+        </div>
+
+        <div class="event-demo">
+            <span class="demo-label">EVENT PLAYGROUND</span>
+            <h3>Try JavaScript Events</h3>
+            <button class="demo-btn" id="event-click">Click Event</button>
+            <button class="demo-btn" id="event-double">Double Click</button>
+            <div class="event-output" id="event-output">Your event result appears here.</div>
+            <label for="event-name">Type something:</label>
+            <input type="text" id="event-name" placeholder="Type your name...">
+            <p id="typing-output">Input event output appears here.</p>
+        </div>
+    </div>
+</section>
+
+<!-- EVENT TRIGGERS -->
+<section class="section trigger-section" id="triggers">
+    <div class="section-heading">
+        <span class="eyebrow">JAVASCRIPT CONCEPT 04</span>
+        <h2>Event <span>Triggers</span></h2>
+        <p>JavaScript can trigger events programmatically.</p>
+    </div>
+
+    <div class="trigger-grid">
+        <article class="trigger-card">
+            <span class="trigger-number">01</span>
+            <h3>click()</h3>
+            <p>Automatically clicks a food button using JavaScript.</p>
+            <button class="primary-btn" id="auto-click">Trigger Food Button</button>
+        </article>
+        <article class="trigger-card">
+            <span class="trigger-number">02</span>
+            <h3>dispatchEvent()</h3>
+            <p>Manually dispatches an event to refresh the cart.</p>
+            <button class="primary-btn" id="dispatch-btn">Trigger Cart Update</button>
+        </article>
+        <article class="trigger-card">
+            <span class="trigger-number">03</span>
+            <h3>CustomEvent()</h3>
+            <p>Creates a custom event to add a special food item.</p>
+            <button class="primary-btn" id="custom-btn">Add Special Combo</button>
+        </article>
+    </div>
+    <div class="trigger-output" id="trigger-output">Waiting for an event trigger...</div>
+</section>
+
+<!-- POPUP BOXES -->
+<section class="section popup-section" id="popups">
+    <div class="section-heading">
+        <span class="eyebrow">JAVASCRIPT CONCEPT 05</span>
+        <h2>JavaScript <span>Popup Boxes</span></h2>
+        <p>Explore alert, confirm and prompt through a canteen example.</p>
+    </div>
+
+    <div class="popup-grid">
+        <article class="popup-card">
+            <div class="popup-icon">🔔</div>
+            <h3>Alert Box</h3>
+            <p>Displays a message to the customer.</p>
+            <button class="primary-btn" id="alert-btn">Try Alert</button>
+            <code>alert()</code>
+        </article>
+        <article class="popup-card">
+            <div class="popup-icon">❓</div>
+            <h3>Confirm Box</h3>
+            <p>Asks the customer to confirm an action.</p>
+            <button class="primary-btn" id="confirm-btn">Try Confirm</button>
+            <code>confirm()</code>
+        </article>
+        <article class="popup-card">
+            <div class="popup-icon">✍️</div>
+            <h3>Prompt Box</h3>
+            <p>Collects the customer's name.</p>
+            <button class="primary-btn" id="prompt-btn">Try Prompt</button>
+            <code>prompt()</code>
+        </article>
+    </div>
+    <div class="popup-output" id="popup-output">Your popup result appears here.</div>
+</section>
+
+<!-- FOOD MENU AND CART -->
+<section class="section menu-section" id="menu">
+    <div class="section-heading">
+        <span class="eyebrow">CAMPUS BITES SPECIAL</span>
+        <h2>Explore Our <span>Food Menu</span></h2>
+        <p>Choose your favourites and place your order.</p>
+    </div>
+
+    <div class="menu-toolbar">
+        <input type="search" id="food-search" placeholder="Search your favourite food...">
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="meals">Meals</button>
+            <button class="filter-btn" data-filter="snacks">Snacks</button>
+            <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+    </div>
+
+    <div class="menu-grid">
+        <article class="menu-card" data-category="meals" data-name="Veg Biryani">
+            <div class="menu-image">🍛</div><span class="food-tag">POPULAR</span>
+            <h3>Veg Biryani</h3><p>Delicious vegetable rice with spices.</p>
+            <div class="menu-bottom"><strong>₹129</strong><button class="add-btn" data-name="Veg Biryani" data-price="129">Add +</button></div>
+        </article>
+        <article class="menu-card" data-category="snacks" data-name="Veg Burger">
+            <div class="menu-image">🍔</div><span class="food-tag">STUDENT FAVOURITE</span>
+            <h3>Veg Burger</h3><p>Fresh burger with crispy vegetables.</p>
+            <div class="menu-bottom"><strong>₹99</strong><button class="add-btn" data-name="Veg Burger" data-price="99">Add +</button></div>
+        </article>
+        <article class="menu-card" data-category="snacks" data-name="Cheese Pizza">
+            <div class="menu-image">🍕</div><span class="food-tag">BEST SELLER</span>
+            <h3>Cheese Pizza</h3><p>Cheesy pizza with delicious toppings.</p>
+            <div class="menu-bottom"><strong>₹149</strong><button class="add-btn" data-name="Cheese Pizza" data-price="149">Add +</button></div>
+        </article>
+        <article class="menu-card" data-category="drinks" data-name="Cold Coffee">
+            <div class="menu-image">🥤</div><span class="food-tag">REFRESHING</span>
+            <h3>Cold Coffee</h3><p>Chilled coffee for your break.</p>
+            <div class="menu-bottom"><strong>₹79</strong><button class="add-btn" data-name="Cold Coffee" data-price="79">Add +</button></div>
+        </article>
+        <article class="menu-card" data-category="meals" data-name="Masala Dosa">
+            <div class="menu-image">🥞</div><span class="food-tag">CLASSIC</span>
+            <h3>Masala Dosa</h3><p>Crispy dosa served with chutney.</p>
+            <div class="menu-bottom"><strong>₹69</strong><button class="add-btn" data-name="Masala Dosa" data-price="69">Add +</button></div>
+        </article>
+        <article class="menu-card" data-category="snacks" data-name="French Fries">
+            <div class="menu-image">🍟</div><span class="food-tag">CRISPY</span>
+            <h3>French Fries</h3><p>Golden crispy potato fries.</p>
+            <div class="menu-bottom"><strong>₹59</strong><button class="add-btn" data-name="French Fries" data-price="59">Add +</button></div>
+        </article>
+    </div>
+
+    <div class="cart-section">
+        <div class="cart-heading">
+            <div><span class="eyebrow">YOUR ORDER</span><h2>Shopping Cart 🛒</h2></div>
+            <span class="cart-count" id="cart-count">0 items</span>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <p class="empty-cart">Your cart is empty. Add something delicious!</p>
+        </div>
+        <div class="bill-box">
+            <div class="bill-row"><span>Subtotal</span><strong id="subtotal">₹0.00</strong></div>
+            <div class="bill-row"><span>GST (5%)</span><strong id="gst">₹0.00</strong></div>
+            <div class="bill-row"><span>Student Discount (10%)</span><strong id="discount">-₹0.00</strong></div>
+            <div class="bill-row total-row"><span>Grand Total</span><strong id="grand-total">₹0.00</strong></div>
+            <button class="discount-btn" id="discount-btn">Apply Student Discount</button>
+            <button class="checkout-btn" id="checkout-btn">Proceed to Checkout →</button>
+            <p id="checkout-message"></p>
+        </div>
+    </div>
+
+    <div class="order-success" id="order-success" hidden>
+        <div class="success-icon">🎉</div>
+        <h2>Order Placed Successfully!</h2>
+        <p id="success-message"></p>
+        <button class="primary-btn" id="new-order-btn">Start New Order</button>
+    </div>
+</section>
+
+<footer>
+    <a href="#home" class="logo">🍴 Campus<span>Bites</span></a>
+    <p>Made for students, powered by JavaScript.</p>
+    <small>© 2026 Campus Bites. Learning Project.</small>
+</footer>
+
+</body>
+</html>
