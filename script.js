@@ -720,3 +720,213 @@ document.addEventListener("DOMContentLoaded", function () {
     console.log("Campus Bites Website Loaded Successfully!");
 
 });
+
+
+
+
+const typingElement = document.getElementById("typing-text");
+
+if (typingElement) {
+
+    const words = [
+        "Good Mood.",
+        "Great Taste.",
+        "Happy Moments."
+    ];
+
+    let wordIndex = 0;
+    let charIndex = words[0].length;
+    let deleting = false;
+
+    function typeText() {
+
+        const currentWord = words[wordIndex];
+
+        if (deleting) {
+            charIndex--;
+        } else {
+            charIndex++;
+        }
+
+        typingElement.textContent =
+            currentWord.slice(0, charIndex);
+
+        let speed = deleting ? 55 : 95;
+
+        if (!deleting && charIndex === currentWord.length) {
+            deleting = true;
+            speed = 1300;
+        }
+
+        else if (deleting && charIndex === 0) {
+            deleting = false;
+            wordIndex = (wordIndex + 1) % words.length;
+            speed = 350;
+        }
+
+        setTimeout(typeText, speed);
+    }
+
+    setTimeout(typeText, 900);
+}
+
+
+
+if (window.VanillaTilt) {
+
+    VanillaTilt.init(
+        document.querySelectorAll(".menu-card"),
+        {
+            max: 10,
+            speed: 450,
+            scale: 1.03,
+            glare: true,
+            "max-glare": 0.18,
+            gyroscope: false
+        }
+    );
+
+}
+
+
+
+if (window.particlesJS &&
+    document.getElementById("particles-js")) {
+
+    particlesJS("particles-js", {
+
+        particles: {
+
+            number: {
+                value: 45,
+                density: {
+                    enable: true,
+                    value_area: 900
+                }
+            },
+
+            color: {
+                value: "#C6E56B"
+            },
+
+            shape: {
+                type: "circle"
+            },
+
+            opacity: {
+                value: 0.45,
+                random: true
+            },
+
+            size: {
+                value: 3,
+                random: true
+            },
+
+            line_linked: {
+                enable: true,
+                distance: 140,
+                color: "#F7F6F0",
+                opacity: 0.22,
+                width: 1
+            },
+
+            move: {
+                enable: true,
+                speed: 1.5,
+                direction: "none",
+                random: false,
+                straight: false,
+                out_mode: "out"
+            }
+        },
+
+        interactivity: {
+
+            detect_on: "canvas",
+
+            events: {
+                onhover: {
+                    enable: true,
+                    mode: "grab"
+                },
+
+                onclick: {
+                    enable: true,
+                    mode: "push"
+                },
+
+                resize: true
+            },
+
+            modes: {
+                grab: {
+                    distance: 130,
+                    line_linked: {
+                        opacity: 0.45
+                    }
+                },
+
+                push: {
+                    particles_nb: 3
+                }
+            }
+        },
+
+        retina_detect: true
+
+    });
+
+}
+
+
+
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // 1. Variables and Scope
+
+    // 2. Functions
+
+    // 3. Cart functionality
+
+    // 4. Events
+
+    // 5. Food Menu
+
+    // 6. Checkout
+
+    // Keep all your existing code above.
+
+    // 7. Typewriter effect
+    // Paste typewriter code here.
+
+    // 8. VanillaTilt
+    // Paste VanillaTilt code here.
+
+    // 9. Particles.js
+    // Paste particles code here.
+
+    // 10. GSAP
+    // Paste GSAP code here.
+
+});
+
+let element=document.getElementById('typing');
+let text=element.textContent;
+let index=0;
+element.textContent="";
+function typeWriter(){
+    if(index<text.length){
+        document.getElementById('typing').innerHTML +=text.charAt(index);
+        index++;
+        setTimeout(typeWriter,100);
+    }
+
+
+}
+typeWriter();

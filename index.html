@@ -6,7 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Campus Bites | JavaScript Learning Website</title>
     <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    
+<!-- Particles.js -->
+<script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
+
+<!-- VanillaTilt.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js" defer></script>
+
+<!-- GSAP -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js" defer></script>
+
+<!-- GSAP ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js" defer></script>
+
+<!-- Your existing JavaScript -->
+<script src="script.js" defer></script>
+
 </head>
 <body>
 
@@ -27,9 +42,10 @@
 
 <!-- HOME -->
 <section class="hero" id="home">
+    <div id="particles-js" aria-hidden="true"></div>
     <div class="hero-content">
         <span class="eyebrow">WELCOME TO CAMPUS BITES</span>
-        <h1>Good Food.<br><span>Good Mood.</span><br>Great Campus Life.</h1>
+        <h1>Good Food.<br><span id="typing">Good Mood.</span><br>Great Campus Life.</h1>
         <p>Learn JavaScript concepts through an interactive campus canteen ordering experience.</p>
         <a href="#menu" class="primary-btn">Explore Food Menu →</a>
         <div class="hero-stats">

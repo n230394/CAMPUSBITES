@@ -975,3 +975,48 @@ footer small {
         padding: 15px;
     }
 }
+
+/* TYPEWRITER CURSOR */
+
+.typing-cursor {
+    display: inline-block;
+    margin-left: 3px;
+    color: var(--lime);
+    animation: cursor-blink 0.75s steps(1) infinite;
+}
+
+@keyframes cursor-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+
+/* PARTICLE BACKGROUND */
+
+#particles-js {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hero-content,
+.hero-art {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* SMOOTH SCROLLING */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+}
